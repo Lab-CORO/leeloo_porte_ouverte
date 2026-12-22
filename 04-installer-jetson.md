@@ -66,7 +66,9 @@ La colonne `STATUS` doit indiquer `Up`.
 
 > **À COMPLÉTER** : nom de l'image Docker (`<utilisateur>/<image>:<version>`).
 
-Le conteneur démarre le logiciel d'interface web **automatiquement**. Il est configuré pour :
+> **Démarrage automatique : pas encore en place.** Pour l'instant, l'interface web se lance à la main (étape 4). La configuration prévue est décrite ci-dessous.
+
+Le conteneur doit être configuré pour :
 
 - démarrer au démarrage du Jetson (`restart: unless-stopped`) ;
 - utiliser le réseau du Jetson (`network_mode: host`) ;
@@ -74,7 +76,34 @@ Le conteneur démarre le logiciel d'interface web **automatiquement**. Il est co
 
 > **À COMPLÉTER** : copier ici le `docker-compose.yml` final et l'expliquer ligne par ligne.
 
-## Étape 4 : vérifier depuis la tablette
+## Étape 4 : lancer l'interface web
+
+À faire **à chaque démarrage du Jetson**, tant que le démarrage automatique n'est pas en place.
+
+1. Depuis un PC du même réseau, se connecter au Jetson (utilisateur : `jetson` ; si un mot de passe est demandé, voir le responsable du laboratoire) :
+
+   ```bash
+   $ ssh jetson@192.168.50.194
+   ```
+
+2. Entrer dans le conteneur :
+
+   ```bash
+   $ cd ~/leeloo_porte_ouverte
+   $ docker compose exec <nom du service> bash
+   ```
+
+3. Dans le conteneur, lancer l'interface :
+
+   ```bash
+   $ ros2 run leeloo_web leeloo_web
+   ```
+
+4. **Laisser ce terminal ouvert.** Un message « already used » signifie que l'interface tourne déjà : passer à l'étape suivante.
+
+> **À COMPLÉTER / à vérifier sur le Jetson** : nom du service Docker et nom exact de la commande `ros2 run`.
+
+## Étape 5 : vérifier depuis la tablette
 
 Dans le navigateur d'un autre appareil du même réseau :
 

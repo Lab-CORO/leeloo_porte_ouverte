@@ -12,8 +12,11 @@ Il n'y a **pas de ROS ni de Docker** sur ce PC.
 ## Étape 1 : brancher le matériel
 
 1. Placer les deux **stations de base** en hauteur, face à face, dans les coins opposés de la zone, avec une vue dégagée.
-2. Brancher le casque au PC (câble du casque) et allumer les stations de base.
-3. Brancher le PC au routeur du robot **par un câble ethernet**.
+2. Relier le **boîtier du casque** : câble vidéo (**pas** un HDMI) et câble USB vers le PC, câble d'alimentation vers une prise.
+3. **Allumer le boîtier** avec son petit bouton marche/arrêt : une LED s'allume.
+4. Allumer les **deux** stations de base. Les éteindre après la démonstration : il vaut mieux ne pas les laisser allumées en permanence.
+5. **Charger complètement les deux manettes** avant chaque démonstration.
+6. Brancher le PC au routeur du robot **par un câble ethernet** : les images des caméras ne sont pas compressées, le Wi-Fi ne suffit pas.
 
 
 ## Étape 2 : installer SteamVR
@@ -27,7 +30,7 @@ Il n'y a **pas de ROS ni de Docker** sur ce PC.
 
 ## Étape 3 : installer l'application
 
-1. Télécharger le fichier `.exe` : **À COMPLÉTER** (nom exact du fichier et lieu de distribution, par exemple la section « Releases » du dépôt git).
+1. Télécharger le fichier `.exe` : il sera publié dans la section **« Releases »** du dépôt git. **À COMPLÉTER** : nom exact du fichier.
 2. Le copier dans un dossier du PC, par exemple `C:\Leeloo\`.
 3. Au premier lancement, Windows peut afficher un avertissement de sécurité : cliquer sur « Informations complémentaires », puis « Exécuter quand même ».
 
@@ -42,7 +45,7 @@ L'application doit savoir à quelle adresse se connecter (le « bridge Unity »,
 
 2. Cliquer sur **« Paramètres »**, ou appuyer sur **Échap** à tout moment : le **menu opérateur** s'ouvre (onglets « Commandes », « Connexion », « Robot et visite »).
 3. Onglet **« Connexion »** :
-   - **« IP ou nom »** : l'adresse du Jetson (voir le [chapitre 3](03-reseau.md)), par exemple `192.168.50.12` ;
+   - **« IP ou nom »** : l'adresse du Jetson (voir le [chapitre 3](03-reseau.md)), par exemple `192.168.50.194` ;
    - **« Port »** : `10000` ;
    - cliquer sur **« Reconnecter »**.
 4. L'adresse est **sauvegardée** sur le PC : pas besoin de la ressaisir au lancement suivant. **« Revenir à l'adresse par défaut »** efface l'adresse sauvegardée.
@@ -71,6 +74,8 @@ L'onglet **« Robot et visite »** du menu opérateur résume l'état : envoi ve
 
 ![Menu opérateur, onglet Robot et visite](img/unity-menu-robot-visite.png)
 *L'onglet « Robot et visite ». Ici le robot et le casque n'étaient pas branchés : « aucune donnée reçue » et « Non détecté ».*
+
+> **L'image saccade dans le casque ?** Le PC est probablement surchargé : fermer les autres programmes, y compris ceux en arrière-plan.
 
 ## Raccourcis clavier du PC VR
 

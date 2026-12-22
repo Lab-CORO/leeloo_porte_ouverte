@@ -4,7 +4,7 @@ Le casque peut commander le bras de **deux manières**, appelées **contrôleurs
 
 ## En une phrase
 
-> **cuRobo pour approcher et saisir. Doosan pour déposer.**
+> **cuRobo par défaut. Doosan en cas de problème, à la saisie comme à la dépose.**
 > Par défaut, le casque démarre en **cuRobo**.
 
 ## Les deux contrôleurs
@@ -14,8 +14,9 @@ Le casque peut commander le bras de **deux manières**, appelées **contrôleurs
 | Principe | Calcule une trajectoire avec le GPU du Jetson | Envoie la position cible directement au contrôleur du bras |
 | **Obstacles** | **Évités** : il voit la scène avec les caméras | **Non vérifiés** : surveiller le bras des yeux |
 | Fluidité | Très bonne | Bonne |
+| Précision | Moins précis | **Plus précis** |
 | Stabilité | Stable | **Plus instable** : peut changer brusquement la configuration du bras |
-| Quand | Approche, saisie, déplacement libre | **Dépose** (quand cuRobo est gêné) |
+| Quand | Toujours en premier | Quand cuRobo est gêné, à la **saisie** ou à la **dépose** |
 
 ## Pourquoi cuRobo se bloque quand le canard est dans la pince
 
@@ -36,7 +37,7 @@ Pour l'éviter, le logiciel **interdit à J4 de dépasser 240°**. Mais le risqu
 
 ## Procédure : passer de cuRobo à Doosan
 
-À faire quand le canard est saisi et que cuRobo ne suit plus.
+À faire quand cuRobo ne suit plus ou n'arrive pas à la position voulue, le plus souvent une fois le canard saisi. Près de l'étagère, être encore plus attentif : Doosan ne vérifie pas les obstacles.
 
 1. Le visiteur **relâche la gâchette**.
 2. L'opérateur **attend que le bras soit complètement immobile**. Un changement de contrôleur est refusé sinon.
@@ -44,7 +45,7 @@ Pour l'éviter, le logiciel **interdit à J4 de dépasser 240°**. Mais le risqu
 4. Dans le panneau **« Casque VR »**, ouvrir **« Contrôleur du casque »** et cliquer sur **« Doosan »**.
 5. Le message « Contrôleur Doosan : obstacles non vérifiés, surveillez les caméras » apparaît : **surveiller le bras**.
 6. Le visiteur **reprend la gâchette** et guide le canard au-dessus de la boîte.
-7. Il **relâche le canard** (ouvre la pince).
+7. L'opérateur **ouvre la pince** depuis la page web pour lâcher le canard.
 
 ![Panneau Casque VR en mode Expert](img/web-casque-vr-expert.png)
 *Le panneau « Casque VR » en mode Expert : « Contrôleur du casque » avec les boutons « cuRobo » (actif ici) et « Doosan » (état simulé : valeurs et caméras fictives).*

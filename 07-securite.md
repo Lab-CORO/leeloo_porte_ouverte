@@ -34,6 +34,26 @@ Si le réseau est coupé, la page web, le casque ou le Wi-Fi perdent la liaison 
 - **Bras immobile obligatoire** pour changer de mode ou de contrôleur.
 - **Aucun redémarrage automatique** des modules critiques : un module en échec reste en échec.
 
+## La sensibilité de collision
+
+Le bras Doosan s'arrête quand il détecte un choc. La **sensibilité** règle la force nécessaire pour déclencher cet arrêt.
+
+| Réglage | Effet |
+|---|---|
+| **100 %** | Le bras s'arrête au moindre contact, mais tombe souvent en erreur pendant une démonstration. |
+| **5 %** (conseillé en démonstration) | Peu d'arrêts intempestifs, mais **moins de sécurité**. |
+
+> **Attention : à 5 %, le bras peut ne pas s'arrêter en touchant un objet ou une personne.** Il peut casser ce qu'il touche. Personne dans la zone du bras, et l'opérateur garde la main près du STOP.
+
+Pour changer ce réglage, sur le **teach pendant** :
+
+1. Ouvrir **Workcell Manager**, puis **Safety**, **Général**, **Robot Limits**.
+2. Cliquer sur **Edit** et saisir le mot de passe (à demander au technicien).
+3. Changer la sensibilité.
+4. **Confirmer le « draft »**, puis confirmer une seconde fois. Sans ces deux confirmations, la modification n'est pas prise en compte.
+
+> **À vérifier sur le teach pendant** : noms exacts des menus.
+
 ## Si le bras s'est arrêté tout seul : alarme jaune ou rouge
 
 Le bras peut s'arrêter de lui-même (collision, protection du bras). La page web affiche alors un message, et le mode de commande repasse sur **« Aucun »**.
@@ -66,7 +86,7 @@ Le bras est bloqué et doit être remis en état à la main.
 1. Cliquer sur **« Couper le driver Doosan »** (le bras est alors libéré pour le teach pendant).
 2. Avec le **teach pendant** (la page affiche cette liste) :
    1. prendre le contrôle du robot (le teach pendant le propose une fois le driver coupé) ;
-   2. passer en **mode recovery** (récupération) ;
+   2. si le teach pendant affiche une **« safety limit »** et refuse de bouger, c'est normal : passer en **mode recovery** (récupération). **Attention : dans ce mode, les sécurités du bras sont désactivées** ;
    3. dégager le bras de la collision, **doucement**, en restant hors de sa trajectoire ;
    4. quitter le mode recovery et **rendre le contrôle** (le teach pendant ne doit plus avoir la main).
 3. Revenir à la page web et cliquer sur **« Redémarrer le driver Doosan… »**. La page demande une liste de vérification.

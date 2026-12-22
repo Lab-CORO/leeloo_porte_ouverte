@@ -43,7 +43,11 @@ Les endroits marqués **À COMPLÉTER** dans le texte attendent ces informations
 | Nom de l'image Docker | 4 |
 | Contenu exact du fichier `docker-compose.yml` | 4 |
 | Version de SteamVR et réglages de la zone de jeu | 5 |
-| Nom exact et lieu de distribution du `.exe` Unity | 5 |
+| Démarrage automatique de l'interface web (pas encore en place), nom du service Docker et commande exacte de lancement | 4, 6 |
+| Nom exact du `.exe` Unity (il sera dans les « Releases » du dépôt) | 5 |
+| Noms exacts des menus de sensibilité sur le teach pendant | 7 |
+| Utilisation des boutons de la pince en mode « Casque VR » | 9 |
+| Capture du panneau de commande avec le bouton **home** | 8 |
 | Emplacement des arrêts d'urgence physiques | 7 |
 | Emplacement et gestion du code PIN | 8 |
 | Capture de la **page web sur le robot en marche** : modules « Prêt » et images des caméras. Les autres captures web sont faites (certaines en état simulé, signalé sous l'image). | 6 |

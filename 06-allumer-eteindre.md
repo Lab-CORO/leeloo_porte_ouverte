@@ -6,14 +6,17 @@
 
 - [ ] La zone autour du robot est dégagée (personne, objet inutile).
 - [ ] Les deux **arrêts d'urgence** sont accessibles (voir le [chapitre 7](07-securite.md)).
-- [ ] Le canard et la boîte sont posés à leur place.
+- [ ] Le canard est sur l'étagère, et la boîte est à sa place.
+- [ ] La **sensibilité de collision** du Doosan est à la valeur voulue (5 % conseillé en démonstration, voir le [chapitre 7](07-securite.md)).
+- [ ] La caméra Kinect est branchée sur le **secteur**.
+- [ ] Les **manettes** sont chargées, le **boîtier du casque** et les deux **stations de base** sont allumés.
 - [ ] Le Jetson et le PC VR sont branchés en **câble ethernet** au routeur.
 
 ## Allumer
 
 1. **Routeur du robot.** Attendre 1 à 2 minutes qu'il soit prêt.
 2. **Contrôleur Doosan.** L'allumer, attendre que le teach pendant ait démarré.
-3. **Jetson.** L'allumer. Le conteneur démarre **tout seul**, ce qui prend environ 1 à 2 minutes. Ne rien faire de plus sur le Jetson.
+3. **Jetson.** L'allumer et attendre 1 à 2 minutes. L'interface web ne démarre **pas encore toute seule** : la lancer à la main (voir le [chapitre 4](04-installer-jetson.md), étape 4).
 4. **Page web** (tablette de l'opérateur) :
    1. Ouvrir `http://<IP du Jetson>:8080` (voir le [chapitre 3](03-reseau.md)).
    2. Cliquer sur **« Piloter depuis ce poste »** (en haut). Le bandeau doit indiquer que ce poste pilote.
@@ -31,7 +34,7 @@
 | Module | État attendu | Si ce n'est pas le cas |
 |---|---|---|
 | Modèle robot | Prêt | Voir le [dépannage](11-depannage.md) |
-| Caméras | Prêt (Kinect **et** D405) | Voir « caméra » dans le dépannage |
+| Caméras | Prêt (Kinect **et** D405). Si l'image manque alors que tout est vert, continuer : c'est un défaut d'affichage connu | Voir « caméra » dans le dépannage |
 | Driver du bras Doosan | Prêt | Contrôleur Doosan en mode remote ? Câble réseau ? |
 | Pince et exécution | Prêt | |
 | Planificateur de trajectoire | Prêt | Attendre jusqu'à 2 minutes |

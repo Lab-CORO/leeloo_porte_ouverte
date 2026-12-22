@@ -72,7 +72,8 @@ Le panneau central propose des boutons pour chaque articulation (J1 à J6, de la
 
 - **Maintenir** le bouton de la souris sur « + » ou « − » : l'articulation tourne. **Relâcher** : elle s'arrête. (C'est le « maintien » : pas de raccourci clavier, volontairement.)
 - Trois **vitesses** au choix : lente (5 °/s), moyenne (10 °/s), rapide (20 °/s).
-- Un curseur commande l'ouverture de la **pince** (0 à 100 %).
+- Les boutons **« Ouvrir »** et **« Fermer »** commandent la **pince**. Un curseur règle son ouverture (0 à 100 %).
+- Le bouton **home** ramène le bras à sa position de repos. En cas de message d'erreur, passer au contrôleur **Doosan** et recommencer. **Regarder le bras** pendant tout le mouvement.
 - Des barres indiquent la **position** de chaque articulation par rapport à ses limites : le bras ralentit avant d'arriver en butée.
 - La **pose de la pince** (position et orientation) est affichée en lecture seule.
 
@@ -80,6 +81,8 @@ Le panneau central propose des boutons pour chaque articulation (J1 à J6, de la
 
 ![Commande à la souris](img/web-commande-souris.png)
 *Le panneau « Commande depuis ce PC » : vitesses en haut à droite, boutons « − » / « + » pour J1 à J6 (les zones grisées sont les marges avant butée), pince en bas à gauche et position de l'outil en bas à droite. État simulé, contrôleur cuRobo.*
+
+> **Capture à refaire** : le bouton home n'apparaît pas sur l'image ci-dessus.
 
 ## Le mode Expert
 
@@ -103,7 +106,7 @@ Le mode expert sert à :
 | **Réinitialiser** : tout arrêter et tuer les processus bloqués (demande le PIN) | Menu Expert |
 | Calibration main-œil | Menu Expert (**ne pas utiliser**) |
 
-Le mode Expert **n'est pas réservé au technicien** : l'étudiant l'utilise à chaque démonstration pour changer de contrôleur (voir le [chapitre 10](10-curobo-doosan.md)). **Le désactiver ensuite** si on ne s'en sert plus.
+Le mode Expert **n'est pas réservé au technicien** : l'étudiant l'utilise à chaque démonstration pour changer de contrôleur (voir le [chapitre 10](10-curobo-doosan.md)). Le plus simple est de le **cocher dès le début** de la démonstration.
 
 ## Le bouton STOP
 

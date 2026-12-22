@@ -2,7 +2,7 @@
 
 ## Ce que fait le système
 
-Un visiteur, casque VR sur la tête, tient une manette. Quand il appuie sur la **gâchette**, le bras du robot suit le mouvement de sa main. Il peut ouvrir et fermer la pince. À côté, un étudiant surveille l'état du robot sur une tablette ou un PC, avec une page web.
+Un visiteur, casque VR sur la tête, tient une manette. Quand il appuie sur la **gâchette**, le bras du robot suit le mouvement de sa main. À côté, un étudiant surveille l'état du robot sur une tablette ou un PC, avec une page web. C'est aussi depuis cette page qu'il ouvre et ferme la pince.
 
 ```mermaid
 flowchart LR
@@ -41,9 +41,11 @@ Tout le logiciel du robot tourne dans **un seul conteneur Docker** sur le Jetson
 | **Pilote** | Le poste (tablette ou PC) qui a la main sur le robot. Un seul à la fois. Les autres sont en « Observation seule ». |
 | **Mode de commande** | Qui commande le bras : *Aucun* (bras immobile), *Casque VR*, ou *Depuis ce PC* (souris). |
 | **Maintien (homme-mort)** | Il faut **maintenir** la gâchette (ou le bouton de la souris) pour que le bras bouge. On lâche : le bras s'arrête. |
+| **Position home** | Position de repos du bras, dégagée. Un bouton de la page web y ramène le bras. |
+| **Sensibilité de collision** | Réglage du bras Doosan : plus elle est basse, plus il faut un choc fort pour que le bras s'arrête. Voir le [chapitre 7](07-securite.md). |
 | **Teach pendant** | La tablette de commande fournie avec le bras Doosan, avec son arrêt d'urgence. |
 | **Terminal** | Une fenêtre où l'on tape des commandes. Seul le technicien en a besoin. |
-| **IP** | L'adresse d'un appareil sur le réseau (par exemple `192.168.50.12`). |
+| **IP** | L'adresse d'un appareil sur le réseau (par exemple `192.168.50.194`). |
 
 Ce que voit le visiteur dans le casque est détaillé au [chapitre 9](09-casque-vr.md) (voir la capture du pavillon virtuel).
 

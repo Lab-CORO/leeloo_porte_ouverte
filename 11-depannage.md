@@ -6,16 +6,21 @@ Chaque ligne suit le même schéma : **ce qu'on voit → pourquoi → quoi faire
 
 | Ce qu'on voit | Pourquoi | Quoi faire |
 |---|---|---|
-| La page web ne s'ouvre pas | Mauvaise adresse, tablette sur un autre réseau, Jetson pas démarré | Vérifier que la tablette est sur le réseau du robot, que le Jetson est allumé depuis 2 minutes, et l'adresse (voir le [chapitre 3](03-reseau.md)). |
+| La page web ne s'ouvre pas | Interface pas encore lancée, adresse du Jetson changée, tablette sur un autre réseau, Jetson pas démarré | Vérifier que l'interface a été lancée ([chapitre 4](04-installer-jetson.md), étape 4), que la tablette est sur le réseau du robot, que le Jetson est allumé depuis 2 minutes, et l'adresse (voir le [chapitre 3](03-reseau.md)). |
 | Un module est **Échec** | Le module n'a pas pu démarrer | Ouvrir le **Journal**, cliquer sur **Copier**, appeler le technicien. Ne pas redémarrer en boucle. |
 | **Planificateur** reste « démarrage » | Le GPU se prépare : jusqu'à 2 minutes la première fois | Attendre. Après 2 minutes sans « Prêt » : Échec, voir ci-dessus. |
 | Le planificateur devient **orange** avec « CUDA context corrupted » | Le calcul GPU a planté | **Arrêter puis redémarrer** le module Planificateur (mode Expert). |
 | **Driver Doosan** en échec | Contrôleur éteint, pas en mode remote, câble réseau débranché | Vérifier le contrôleur et le teach pendant (mode **remote**), le câble réseau, puis redémarrer le module. |
-| L'image d'une **caméra** est grise ou absente | Caméra débranchée ou module Caméras en échec | Vérifier le câble USB. Redémarrer le module « Caméras » (mode Expert). Si c'est une caméra rebranchée à chaud : voir plus bas (technicien). |
+| L'image d'une **caméra** est absente, mais **tous les modules sont verts** | Défaut d'affichage connu | Rien : la démonstration peut continuer. |
+| Le module **Caméras** est en échec ou en problème | Caméra débranchée ou pas assez alimentée | Vérifier la **prise secteur** de la Kinect et les câbles USB. Redémarrer le module « Caméras » (mode Expert). Si c'est une caméra rebranchée à chaud : voir plus bas (technicien). Si le problème reste : faire redémarrer le conteneur Docker par le technicien. |
 | « Casque VR » est refusé (mode de commande) | Bras en mouvement, ou un module nécessaire n'est pas prêt | Attendre l'arrêt complet, vérifier que **Planificateur**, **Pince et exécution**, **Driver Doosan** et **Casque VR** sont Prêts. |
 | Le casque est refusé en mode Doosan | Le driver ou l'exécution n'est pas prêt | Vérifier les mêmes modules. |
 | **« Observation seule »**, rien ne marche | Un autre poste pilote | Cliquer sur **« Piloter depuis ce poste »**. |
 | Le visiteur appuie sur la gâchette, rien ne bouge | Mode ≠ « Casque VR », module VR arrêté, ou gâchette déjà enfoncée quand le mode a changé | Vérifier le mode, **relâcher puis réappuyer**. |
+| Le visiteur a mis le bras dans une position compliquée | Configuration difficile à corriger depuis le casque | Reprendre la main et utiliser le bouton **home** ([chapitre 9](09-casque-vr.md), « Si le visiteur est coincé »). |
+| Le bras a heurté l'**étagère** | Elle n'est pas fixée | Arrêter le mouvement, attendre que le bras soit immobile, remettre l'étagère en place, puis relancer. |
+| Le bras se met en erreur **à chaque contact** | Sensibilité de collision trop haute | Voir le réglage au [chapitre 7](07-securite.md). |
+| L'image saccade dans le casque | PC VR surchargé | Fermer les autres programmes du PC VR. |
 | Le bras ne suit plus quand le canard est saisi | cuRobo gêné par le canard | Passer en **Doosan** ([chapitre 10](10-curobo-doosan.md)). |
 | « Arrêté : J4 près de 240° » | Limite de protection du Doosan | Relâcher la gâchette, repartir dans l'autre sens. |
 | **Bandeau jaune** | Arrêt de protection du bras | **Continuer** ([chapitre 7](07-securite.md)). |
@@ -28,6 +33,7 @@ Chaque ligne suit le même schéma : **ce qu'on voit → pourquoi → quoi faire
 
 | Symptôme | Cause | Commande / action |
 |---|---|---|
+| Les caméras restent en échec après vérification des câbles | Le conteneur n'a pas retrouvé les ports USB | `docker compose restart`, puis relancer l'interface ([chapitre 4](04-installer-jetson.md), étape 4). |
 | Le conteneur ne tourne pas | Pas démarré ou planté | `docker compose ps`, puis `docker compose logs -f`. Le relancer : `docker compose up -d`. |
 | Tout est « Prêt » mais le bras ne bouge pas | La cadence de commande ne correspond pas à celle de cuRobo (`command_period` et `interpolation_dt`) | Regarder les logs du module « Pince et exécution » : le message `Rejecting trajectory: incoming dt` indique ce défaut. |
 | Message « failed to create domain » au lancement d'un nœud | Trop de processus ROS orphelins | Page web : **Réinitialiser** (PIN) ou, dans le conteneur, `ros2 run leeloo kill-ros-orphans`. |

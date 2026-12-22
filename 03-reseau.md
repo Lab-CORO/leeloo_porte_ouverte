@@ -14,13 +14,15 @@ Tout le monde est branché au **routeur du robot**. Ce routeur attribue automati
 
 | Appareil | Adresse | Rôle |
 |---|---|---|
-| Jetson | `192.168.50.12` | Robot (conteneur) |
+| Jetson | `192.168.50.194` | Robot (conteneur) |
 | Contrôleur Doosan | `192.168.50.100` | Commande du bras |
 | PC VR | `192.168.50.67` | Application Unity |
 | Tablette de l'opérateur | _attribuée par le routeur_ | Page web |
 
 
-Les adresses du Jetson et du contrôleur Doosan doivent **toujours être les mêmes** : dans l'interface du routeur, il faut **réserver** une adresse (« bail DHCP statique » ou « DHCP reservation ») pour chacune, associée à son adresse MAC.
+Les adresses du Jetson et du contrôleur Doosan doivent **toujours être les mêmes** : dans l'interface du routeur, il faut **réserver** une adresse (« bail DHCP statique » ou « DHCP reservation ») pour chacune, associée à son adresse MAC. Le routeur est un **Asus**.
+
+> **Attention** : l'adresse du Jetson a déjà changé après une modification du réseau. Tant qu'elle n'est pas réservée dans le routeur, elle peut changer de nouveau. Si la page web ne s'ouvre plus ou si Unity affiche « Pas de réponse », vérifier d'abord cette adresse dans l'interface du routeur.
 
 
 
@@ -29,10 +31,10 @@ Les adresses du Jetson et du contrôleur Doosan doivent **toujours être les mê
 Dans le navigateur, saisir :
 
 ```
-http://192.168.50.12:8080
+http://192.168.50.194:8080
 ```
 
-Remplacer `192.168.50.12` par l'IP du Jetson si elle a changé. Mettre l'adresse en **favori**.
+Remplacer `192.168.50.194` par l'IP du Jetson si elle a changé. Mettre l'adresse en **favori**.
 
 ## Si le routeur est remplacé (ou si une adresse change)
 

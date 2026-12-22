@@ -2,7 +2,9 @@
 
 ## A. Scénario de démonstration : « le canard dans la boîte »
 
-**Objectif du visiteur** : saisir un canard en plastique et le placer dans une boîte.
+**Objectif du visiteur** : saisir un canard en plastique posé sur l'étagère et le placer dans une boîte.
+
+**Objets à utiliser** : des objets **mous**, comme le canard en plastique. Ils limitent les erreurs et la casse en cas de contact.
 
 **Préparation (opérateur)** : suivre la check-list du [chapitre 6](06-allumer-eteindre.md). Vérifier :
 
@@ -10,7 +12,7 @@
 - le mode de commande est **« Casque VR »** ;
 - le contrôleur du casque est **cuRobo** (mode Expert : le bouton « cuRobo » est actif) ;
 - sur l'écran du PC VR, le voyant indique **« ROS : Connecté »** ;
-- le canard et la boîte sont posés à leur place, à portée du bras.
+- le canard est sur l'étagère et la boîte est à sa place, à portée du bras.
 
 **Déroulé**
 
@@ -18,18 +20,18 @@
 |---|---|---|
 | 1 | Met le casque, fait le tutoriel (déplacement, téléportation) | Explique les règles ([chapitre 9](09-casque-vr.md)) |
 | 2 | Se téléporte près du robot, **appuie sur la gâchette** : le bras suit sa main | Surveille le bras, main près du STOP |
-| 3 | Amène la pince au-dessus du canard et la **ferme** pour le saisir | Surveille la pince |
+| 3 | Amène la pince sur le canard et ne bouge plus | **Ferme la pince** depuis la page web. Si cuRobo n'arrive pas à la bonne position : passe en **Doosan** (étape 5) |
 | 4 | Soulève un peu le canard | Constate que le bras **ne suit plus** bien (cuRobo voit le canard comme un obstacle) |
 | 5 | **Relâche la gâchette** | Attend l'arrêt complet, menu **Expert** → coche **« Mode expert »**, clique **« Doosan »** |
 | 6 | **Reprend la gâchette**, amène le canard au-dessus de la boîte | **Regarde le bras** (aucun contrôle d'obstacles) |
-| 7 | **Ouvre la pince** pour déposer | |
+| 7 | Ne bouge plus | **Ouvre la pince** depuis la page web |
 | 8 | Relâche la gâchette, retire le casque | Remet **cuRobo**, mode **« Aucun »** |
 
 **Si une alarme apparaît** (par exemple près de 240° sur J4) : relâcher la gâchette, **STOP** si nécessaire, puis **Continuer** (jaune) ou la procédure du [chapitre 7](07-securite.md) (rouge).
 
 **Durée** : prévoir 5 à 10 minutes par visiteur, plus le changement de visiteur.
 
-> **À COMPLÉTER** : position de départ du canard et de la boîte (schéma coté), consigne si le canard tombe.
+> **À COMPLÉTER** : position exacte de l'étagère, du canard et de la boîte (schéma coté), consigne si le canard tombe.
 
 ## B. Aide-mémoire
 
@@ -38,6 +40,8 @@
 | Arrêter tout de suite | **STOP** ; danger : arrêt d'urgence physique |
 | Reprendre après un arrêt | Mode **« Aucun »**, puis choisir de nouveau le mode, puis relâcher et réappuyer sur la gâchette |
 | Passer en Doosan | Gâchette relâchée, bras arrêté, **Expert** → panneau Casque VR → **Doosan** |
+| Ouvrir ou fermer la pince | Page web : **Ouvrir** / **Fermer** |
+| Débloquer un visiteur | Gâchette relâchée, **« Depuis ce PC »**, bouton **home**, puis **« Casque VR »** |
 | Revenir à cuRobo | Même chose avec **cuRobo** |
 | Reprendre la main sur la page | **Piloter depuis ce poste** |
 | Réinitialiser | Expert → **Réinitialiser…** (PIN) |
